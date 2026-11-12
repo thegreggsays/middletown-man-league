@@ -498,6 +498,9 @@ function stripStatusSuffix(name) {
     // demanding capitals is what stops a real name that ends in a lowercase
     // letter from being eaten: "Sam Darnold" keeps its "d" and "C.J. Stroud"
     // keeps its "d", while "Zay FlowersQ" still loses its "Q".
+    // "Luther Burden IIIQ": the flag sits behind a roman-numeral suffix, where
+    // the capital-after-lowercase test below can't see it.
+    .replace(/\b(II|III|IV)(PUP-R|IR-R|NFI-R|SUSP|GTD|CEL|IR|PUP|NA|O|Q|D)$/, '$1')
     .replace(/(PUP-R|IR-R|NFI-R|SUSP|GTD|CEL|IR|PUP|NA|O|Q|D)$/, (m, _g, off) => {
       // Strip only where the flag is glued onto the end of a name, which
       // means the character before it is a lowercase letter — or a period,
@@ -988,8 +991,11 @@ function readActivity(grid, teamKey) {
   const out = [];
 
   for (const chunk of chunks) {
-    const teamLine = chunk.find(x => teamKey.has(teamNameKey(x)));
-    const owner = teamLine ? teamKey.get(teamNameKey(teamLine)) : '';
+    // A commissioner-processed move carries a stamp after the team name —
+    // "RebeL (  Gregg G )" — which has to come off before the name matches.
+    const teamOf = x => teamNameKey(String(x).replace(/\s*\(.*\)\s*$/, ''));
+    const teamLine = chunk.find(x => teamKey.has(teamOf(x)));
+    const owner = teamLine ? teamKey.get(teamOf(teamLine)) : '';
     const dateLine = chunk.find(isDate) || '';
     if (!owner) continue;
 
