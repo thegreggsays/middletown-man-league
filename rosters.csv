@@ -1,175 +1,175 @@
 Pos,Player,Owner,Position
 QB,Joe Burrow,Garett,QB
-RB,Kyren Williams,Garett,RB
 RB,Chuba Hubbard,Garett,RB
+RB,Bucky Irving,Garett,RB
 WR,Amon-Ra St. Brown,Garett,WR
-WR,Jordan Addison,Garett,WR
+WR,Khalil Shakir,Garett,WR
 TE,Trey McBride,Garett,TE
-W/R/T,Germie Bernard,Garett,WR
-BN,Bucky Irving,Garett,RB
-BN,Khalil Shakir,Garett,WR
+W/R/T,Courtland Sutton,Garett,WR
+BN,Germie Bernard,Garett,WR
+BN,Jordan Addison,Garett,WR
+BN,Kyren Williams,Garett,RB
 BN,Aaron Rodgers,Garett,QB
-BN,Courtland Sutton,Garett,WR
 BN,Mark Andrews,Garett,TE
 K,Brandon Aubrey,Garett,K
 DEF,Commanders,Garett,DEF
 QB,Jared Goff,Palumberi,QB
-RB,D'Andre Swift,Palumberi,RB
 RB,Jahmyr Gibbs,Palumberi,RB
-WR,Jaxon Smith-Njigba,Palumberi,WR
-WR,Christian Watson,Palumberi,WR
+RB,Javonte Williams,Palumberi,RB
+WR,Tank Dell,Palumberi,WR
+WR,Ladd McConkey,Palumberi,WR
 TE,George Kittle,Palumberi,TE
-W/R/T,Javonte Williams,Palumberi,RB
-BN,Ladd McConkey,Palumberi,WR
-BN,J.K. Dobbins,Palumberi,RB
+W/R/T,D'Andre Swift,Palumberi,RB
+BN,Christian Watson,Palumberi,WR
+BN,Jaxon Smith-Njigba,Palumberi,WR
 BN,Emmett Johnson,Palumberi,RB
 BN,Seth McGowan,Palumberi,RB
-BN,Tank Dell,Palumberi,WR
+BN,Kaelon Black,Palumberi,RB
 IR,De'Zhaun Stribling,Palumberi,WR
-K,Jason Myers,Palumberi,K
+K,Cairo Santos,Palumberi,K
 DEF,Chiefs,Palumberi,DEF
 QB,Jayden Daniels,Fito,QB
 RB,Jonathan Taylor,Fito,RB
-RB,Bijan Robinson,Fito,RB
+RB,Breece Hall,Fito,RB
 WR,Nico Collins,Fito,WR
-WR,KC Concepcion Jr.,Fito,WR
-TE,Harold Fannin Jr.,Fito,TE
-W/R/T,Breece Hall,Fito,RB
-BN,Quinshon Judkins,Fito,RB
+WR,Caleb Douglas,Fito,WR
+TE,Chig Okonkwo,Fito,TE
+W/R/T,Justin Jefferson,Fito,WR
+BN,Harold Fannin Jr.,Fito,TE
+BN,KC Concepcion Jr.,Fito,WR
 BN,A.J. Brown,Fito,WR
-BN,Makai Lemon,Fito,WR
-BN,Justin Jefferson,Fito,WR
+BN,Bijan Robinson,Fito,RB
+BN,Quinshon Judkins,Fito,RB
 IR,Davante Adams,Fito,WR
 K,Ka'imi Fairbairn,Fito,K
 DEF,Texans,Fito,DEF
-BN,Rams,Fito,DEF
 QB,Patrick Mahomes,Jared,QB
-RB,Chris Rodriguez Jr.,Jared,RB
-WR,Drake London,Jared,WR
+RB,David Montgomery,Jared,RB
+RB,Alvin Kamara,Jared,RB
 WR,Tetairoa McMillan,Jared,WR
+WR,Ja'Marr Chase,Jared,WR
 TE,Travis Kelce,Jared,TE
-W/R/T,Ja'Marr Chase,Jared,WR
-BN,Rhamondre Stevenson,Jared,RB
-BN,David Montgomery,Jared,RB
-BN,Dallas Goedert,Jared,TE
-BN,DK Metcalf,Jared,WR
+W/R/T,DK Metcalf,Jared,WR
 BN,Josh Downs,Jared,WR
-BN,Dameon Pierce,Jared,RB
-BN,Corey Kiner,Jared,RB
+BN,Drake London,Jared,WR
+BN,Rhamondre Stevenson,Jared,RB
+BN,Dallas Goedert,Jared,TE
+BN,Kenny Gainwell,Jared,RB
+K,Tyler Bass,Jared,K
 DEF,Bengals,Jared,DEF
-QB,Kirk Cousins,Derek,QB
-RB,Bhayshul Tuten,Derek,RB
-RB,Audric Estime,Derek,RB
-WR,Matthew Golden,Derek,WR
-WR,Jalen Coker,Derek,WR
-TE,Dalton Kincaid,Derek,TE
-W/R/T,Stefon Diggs,Derek,WR
-BN,Braelon Allen,Derek,RB
-BN,Puka Nacua,Derek,WR
-BN,Josh Jacobs,Derek,RB
-BN,Matthew Stafford,Derek,QB
-BN,Keenan Allen,Derek,WR
-K,Brandon McManus,Derek,K
-DEF,Seahawks,Derek,DEF
-QB,Brock Purdy,Gregg,QB
-RB,James Cook III,Gregg,RB
-RB,Zach Charbonnet,Gregg,RB
-WR,Chris Olave,Gregg,WR
-WR,Denzel Boston,Gregg,WR
-TE,Brenton Strange,Gregg,TE
-W/R/T,Zay Flowers,Gregg,WR
-BN,Rico Dowdle,Gregg,RB
-BN,Tony Pollard,Gregg,RB
-BN,Jaylen Waddle,Gregg,WR
-BN,Drake Maye,Gregg,QB
-BN,Kyle Monangai,Gregg,RB
-IR,Romeo Doubs,Gregg,WR
-K,Matt Gay,Gregg,K
-DEF,Jaguars,Gregg,DEF
 QB,C.J. Stroud,Rogan,QB
 RB,Chase Brown,Rogan,RB
-RB,Woody Marks,Rogan,RB
+RB,Ashton Jeanty,Rogan,RB
 WR,CeeDee Lamb,Rogan,WR
-WR,Jameson Williams,Rogan,WR
-TE,Tucker Kraft,Rogan,TE
-W/R/T,Rashee Rice,Rogan,WR
-BN,Ashton Jeanty,Rogan,RB
-BN,Isaiah Likely,Rogan,TE
+WR,Rashee Rice,Rogan,WR
+TE,Isaiah Likely,Rogan,TE
+W/R/T,Jameson Williams,Rogan,WR
+BN,Woody Marks,Rogan,RB
+BN,Tucker Kraft,Rogan,TE
 BN,Brian Thomas Jr.,Rogan,WR
 BN,Deebo Samuel Sr.,Rogan,WR
 BN,Jadarian Price,Rogan,RB
 K,Will Reichard,Rogan,K
-DEF,Saints,Rogan,DEF
-QB,Jordan Love,Marc,QB
-RB,Derrick Henry,Marc,RB
-RB,Devin Singletary,Marc,RB
-WR,Malik Nabers,Marc,WR
-WR,DJ Moore,Marc,WR
-TE,Sam LaPorta,Marc,TE
-W/R/T,Dylan Sampson,Marc,RB
-BN,Luther Burden III,Marc,WR
-BN,Aaron Jones Sr.,Marc,RB
-BN,Devaughn Vele,Marc,WR
-BN,Travis Etienne Jr.,Marc,RB
-IR,Michael Wilson,Marc,WR
-K,Spencer Shrader,Marc,K
-DEF,Packers,Marc,DEF
-BN,Bears,Marc,DEF
+DEF,49ers,Rogan,DEF
+QB,Kirk Cousins,Derek,QB
+RB,Bhayshul Tuten,Derek,RB
+RB,Braelon Allen,Derek,RB
+WR,Jalen Coker,Derek,WR
+WR,Keenan Allen,Derek,WR
+TE,Dalton Kincaid,Derek,TE
+W/R/T,Stefon Diggs,Derek,WR
+BN,Matthew Golden,Derek,WR
+BN,Audric Estime,Derek,RB
+BN,Josh Jacobs,Derek,RB
+BN,Matthew Stafford,Derek,QB
+IR,Puka Nacua,Derek,WR
+K,Wil Lutz,Derek,K
+DEF,Lions,Derek,DEF
+QB,Brock Purdy,Gregg,QB
+RB,Tony Pollard,Gregg,RB
+RB,Kyle Monangai,Gregg,RB
+WR,Chris Olave,Gregg,WR
+WR,Zay Flowers,Gregg,WR
+TE,Brenton Strange,Gregg,TE
+W/R/T,James Cook III,Gregg,RB
+BN,Zach Charbonnet,Gregg,RB
+BN,Denzel Boston,Gregg,WR
+BN,Rico Dowdle,Gregg,RB
+BN,Jaylen Waddle,Gregg,WR
+BN,Drake Maye,Gregg,QB
+IR,Romeo Doubs,Gregg,WR
+K,Chris Boswell,Gregg,K
+DEF,Jaguars,Gregg,DEF
 QB,Trevor Lawrence,Post,QB
 RB,Tyler Allgeier,Post,RB
 RB,Jaylen Warren,Post,RB
 WR,Parker Washington,Post,WR
 WR,Omar Cooper Jr.,Post,WR
 TE,Brock Bowers,Post,TE
-W/R/T,Rome Odunze,Post,WR
+W/R/T,George Pickens,Post,WR
+BN,Rome Odunze,Post,WR
 BN,Saquon Barkley,Post,RB
-BN,George Pickens,Post,WR
 BN,Tyler Shough,Post,QB
 BN,DeVonta Smith,Post,WR
 BN,RJ Harvey,Post,RB
 IR,Jeremiyah Love,Post,RB
-K,Cairo Santos,Post,K
-DEF,Lions,Post,DEF
+K,Cam Little,Post,K
+DEF,Bills,Post,DEF
+QB,J.J. McCarthy,Marc,QB
+RB,Derrick Henry,Marc,RB
+RB,Travis Etienne Jr.,Marc,RB
+WR,Malik Nabers,Marc,WR
+WR,DJ Moore,Marc,WR
+TE,Sam LaPorta,Marc,TE
+W/R/T,Luther Burden III,Marc,WR
+BN,Jordan Love,Marc,QB
+BN,Mack Hollins,Marc,WR
+BN,Dylan Sampson,Marc,RB
+BN,Aaron Jones Sr.,Marc,RB
+BN,Devaughn Vele,Marc,WR
+IR,Michael Wilson,Marc,WR
+K,Spencer Shrader,Marc,K
+DEF,Bears,Marc,DEF
 QB,Caleb Williams,Opie,QB
-RB,Jordan Mason,Opie,RB
 RB,Christian McCaffrey,Opie,RB
+RB,Rachaad White,Opie,RB
 WR,Tee Higgins,Opie,WR
 WR,Ryan Flournoy,Opie,WR
 TE,Colston Loveland,Opie,TE
-W/R/T,Rachaad White,Opie,RB
-BN,Garrett Wilson,Opie,WR
+W/R/T,Garrett Wilson,Opie,WR
+BN,Darren Waller,Opie,TE
+BN,Drew Lock,Opie,QB
+BN,Jordan Mason,Opie,RB
 BN,Omarion Hampton,Opie,RB
-BN,J. Croskey-Merritt,Opie,RB
-BN,Caleb Douglas,Opie,WR
-BN,Antonio Williams,Opie,WR
-IR,Jordyn Tyson,Opie,WR
+BN,Jordyn Tyson,Opie,WR
+IR,J. Croskey-Merritt,Opie,RB
 K,Evan McPherson,Opie,K
 DEF,Vikings,Opie,DEF
 QB,Josh Allen,Hexx,QB
 RB,Kenneth Walker III,Hexx,RB
-RB,Blake Corum,Hexx,RB
-WR,Xavier Worthy,Hexx,WR
+RB,Mike Washington Jr.,Hexx,RB
 WR,Jakobi Meyers,Hexx,WR
+WR,Mike Evans,Hexx,WR
 TE,T.J. Hockenson,Hexx,TE
-W/R/T,Mike Washington Jr.,Hexx,RB
-BN,Kenny Gainwell,Hexx,RB
+W/R/T,Xavier Worthy,Hexx,WR
+BN,Blake Corum,Hexx,RB
 BN,Marvin Harrison Jr.,Hexx,WR
 BN,Jake Ferguson,Hexx,TE
-BN,Mike Evans,Hexx,WR
 K,Harrison Butker,Hexx,K
 BN,Jake Bates,Hexx,K
 DEF,Broncos,Hexx,DEF
+BN,Browns,Hexx,DEF
 QB,Dak Prescott,Rebel,QB
 RB,Ollie Gordon II,Rebel,RB
-RB,Cam Skattebo,Rebel,RB
-WR,DeMario Douglas,Rebel,WR
-WR,Tre Tucker,Rebel,WR
+RB,Jonah Coleman,Rebel,RB
+WR,Emeka Egbuka,Rebel,WR
+WR,Xavier Hutchinson,Rebel,WR
 TE,Tyler Warren,Rebel,TE
-W/R/T,Hunter Henry,Rebel,TE
-BN,Emeka Egbuka,Rebel,WR
-BN,Jonah Coleman,Rebel,RB
+W/R/T,Cam Skattebo,Rebel,RB
+BN,Tre Tucker,Rebel,WR
 BN,Bryce Young,Rebel,QB
-BN,Alvin Kamara,Rebel,RB
 BN,Carnell Tate,Rebel,WR
-BN,Kyle Pitts Sr.,Rebel,TE
-K,Chad Ryland,Rebel,K
+BN,Cam Ward,Rebel,QB
+BN,Pat Bryant,Rebel,WR
+K,Chase McLaughlin,Rebel,K
+DEF,Steelers,Rebel,DEF
