@@ -1007,7 +1007,14 @@ function readActivity(grid, teamKey) {
        so each chunk is handled as its own one-way leg. */
     const tradeAt = body.findIndex(x => x.toLowerCase() === 'traded to');
     if (tradeAt !== -1) {
-      for (const asset of body.slice(0, tradeAt)) {
+      const assets = body.slice(0, tradeAt);
+      for (let i = 0; i < assets.length; i++) {
+        const asset = assets[i];
+        const nxt = (assets[i + 1] || '').toLowerCase();
+        // A truncated add/drop (Yahoo dropped its team line) can run into
+        // the trade chunk; "X / Free Agent" or "X / To Waivers" is not a
+        // trade asset, so skip the pair.
+        if (CAME_FROM.has(nxt) || WENT_TO.has(nxt)) { i++; continue; }
         if (CAME_FROM.has(asset.toLowerCase()) || WENT_TO.has(asset.toLowerCase())) continue;
         out.push({
           owner, date: dateLine, action: 'trade',
