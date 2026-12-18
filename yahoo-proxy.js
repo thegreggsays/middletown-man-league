@@ -2082,9 +2082,47 @@ app.get('/standings', async (_req, res) => {
   }
 });
 
+// Playoff picture, read from playoffs.csv in the repo.
+//   Week,Dates,Round,Game,Seed,Team
+// Rows that share a Week and a Game are one matchup; "Bye" is its own card.
+// A row with Week/Dates/Round and nothing else is an empty column (round
+// not played yet). Team is the Yahoo team name; the owner comes from team-key.csv.
+app.get('/playoffs', (_req, res) => {
+  try {
+    const dir = process.env.LEAGUE_DATA_DIR || __dirname;
+    const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const owners = new Map();
+    try {
+      for (const r of parseCsvRows(fs.readFileSync(path.join(dir, 'team-key.csv'), 'utf8')).slice(1)) {
+        if (r[0] && r[1]) owners.set(norm(r[0]), String(r[1]).trim());
+      }
+    } catch (_) { /* no team key — owners stay blank */ }
+
+    const file = path.join(dir, 'playoffs.csv');
+    if (!fs.existsSync(file)) return res.json({ weeks: [], source: 'playoffs.csv missing' });
+    const rows = parseCsvRows(fs.readFileSync(file, 'utf8')).slice(1)
+      .map(r => r.map(c => String(c || '').trim()))
+      .filter(r => r[0]);
+
+    const weeks = [];
+    for (const [week, dates, round, game, seed, team] of rows) {
+      let w = weeks.find(x => x.week === week);
+      if (!w) { w = { week, dates, round, games: [] }; weeks.push(w); }
+      if (!game && !team) continue;
+      const isBye = /^bye$/i.test(game);
+      let g = isBye ? null : w.games.find(x => x.name === game);
+      if (!g) { g = { round, name: isBye ? 'Bye' : game, bye: isBye, teams: [] }; w.games.push(g); }
+      g.teams.push({ seed, team, owner: owners.get(norm(team)) || '' });
+    }
+    res.json({ weeks, source: 'playoffs.csv (repo)' });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
 // Anything we don't recognize as an API call gets the website.
 app.get('*', (req, res, next) => {
-  if (req.path.startsWith('/auth') || req.path.startsWith('/activity') ||
+  if (req.path.startsWith('/auth') || req.path.startsWith('/activity') || req.path.startsWith('/playoffs') ||
       req.path.startsWith('/history') || req.path.startsWith('/power') ||
       req.path.startsWith('/standings') || req.path.startsWith('/health') ||
       req.path.startsWith('/league-data') || req.path.startsWith('/board') || req.path.startsWith('/announcement') || req.path.startsWith('/votes') || req.path.startsWith('/news') || req.path.startsWith('/parlay') || req.path.startsWith('/rosters') || req.path.startsWith('/marc-rankings') || req.path.startsWith('/dues')) {

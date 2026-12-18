@@ -906,6 +906,88 @@
   .ss-view { display: none; }
   .ss-view.active { display: block; }
 
+  /* ---- Playoff Picture bracket ---- */
+  .pf-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .pf-bracket {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(230px, 1fr));
+    gap: 18px;
+    min-width: 720px;
+    padding: 4px 2px 2px;
+  }
+  .pf-col-head {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+  .pf-col-head b { color: var(--text); font-weight: 700; }
+  .pf-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.025);
+    margin-bottom: 14px;
+  }
+  .pf-card-head {
+    background: rgba(0,0,0,0.55);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 10px;
+  }
+  .pf-game {
+    text-align: center;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11.5px;
+    color: var(--gold-1);
+    padding: 7px 10px 3px;
+    letter-spacing: 0.02em;
+  }
+  .pf-team {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 12px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .pf-card.bye .pf-team { border-top: 0; }
+  .pf-seed {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    text-align: center;
+  }
+  .pf-name { font-weight: 600; font-size: 14.5px; line-height: 1.25; }
+  .pf-name small { display: block; font-weight: 400; font-size: 11.5px; color: var(--text-dim); }
+  .pf-bye {
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--gold-2);
+    padding: 0 10px 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pf-tbd {
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    text-align: center;
+    padding: 22px 10px;
+    color: var(--text-dim);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .pf-tbd small { display: block; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 12px; margin-top: 4px; }
+  .pf-empty { color: var(--text-dim); font-size: 13px; padding: 10px 0; }
+
   .ss-list { display: flex; flex-direction: column; gap: 1px; }
 
   .ss-row {
@@ -2241,13 +2323,18 @@
   <div class="standings-strip" aria-label="League standings">
     <div class="ss-head">
       <div class="ss-switch">
-        <button class="ss-sw active" data-view="standings">Standings</button>
+        <button class="ss-sw active" data-view="playoffs">Playoff Picture</button>
+        <button class="ss-sw" data-view="standings">Standings</button>
         <button class="ss-sw" data-view="marc">Marc's Rankings</button>
-        <button class="ss-sw" data-view="power">Gregg's Projections</button>
       </div>
     </div>
 
-    <div class="ss-view active" id="ss-view-standings">
+    <div class="ss-view active" id="ss-view-playoffs">
+      <div class="ss-tag" id="ss-tag-playoffs">the bracket &middot; from playoffs.csv</div>
+      <div class="pf-scroll"><div class="pf-bracket" id="pf-bracket"></div></div>
+    </div>
+
+    <div class="ss-view" id="ss-view-standings">
       <div class="ss-tag" id="ss-tag-standings">placeholder &mdash; fills in once the Scores tab has results</div>
       <div class="ss-list" id="ss-list-standings">
         <div class="ss-row lead"><span class="ss-rank">1</span><span class="ss-owner">Gregg</span><span class="ss-rec">9-2</span></div>
@@ -2284,25 +2371,7 @@
       </div>
     </div>
 
-    <div class="ss-view" id="ss-view-power">
-      <div class="ss-tag" id="ss-tag-power">best starting lineup, priced by season projections &mdash; loads when opened</div>
-      <div class="ss-list" id="ss-list-power">
-        <div class="ss-row lead"><span class="ss-rank">1</span><span class="ss-owner">Gregg</span><span class="ss-rec">484.9</span></div>
-        <div class="ss-row"><span class="ss-rank">2</span><span class="ss-owner">Derek</span><span class="ss-rec">484.9</span></div>
-        <div class="ss-row"><span class="ss-rank">3</span><span class="ss-owner">Rebel</span><span class="ss-rec">453.2</span></div>
-        <div class="ss-row"><span class="ss-rank">4</span><span class="ss-owner">Post</span><span class="ss-rec">425.9</span></div>
-        <div class="ss-row"><span class="ss-rank">5</span><span class="ss-owner">Garett</span><span class="ss-rec">413.8</span></div>
-        <div class="ss-row extra"><span class="ss-rank">6</span><span class="ss-owner">Rogan</span><span class="ss-rec">398.1</span></div>
-        <div class="ss-row extra"><span class="ss-rank">7</span><span class="ss-owner">Hexx</span><span class="ss-rec">397.8</span></div>
-        <div class="ss-row extra"><span class="ss-rank">8</span><span class="ss-owner">Marc</span><span class="ss-rec">390.2</span></div>
-        <div class="ss-row extra"><span class="ss-rank">9</span><span class="ss-owner">Jared</span><span class="ss-rec">365.0</span></div>
-        <div class="ss-row extra"><span class="ss-rank">10</span><span class="ss-owner">Fito</span><span class="ss-rec">357.9</span></div>
-        <div class="ss-row extra"><span class="ss-rank">11</span><span class="ss-owner">Palumberi</span><span class="ss-rec">343.5</span></div>
-        <div class="ss-row extra"><span class="ss-rank">12</span><span class="ss-owner">Opie</span><span class="ss-rec">322.1</span></div>
-      </div>
-    </div>
-
-    <button class="ss-toggle" id="ss-toggle" aria-expanded="false">Show all 12</button>
+    <button class="ss-toggle" id="ss-toggle" aria-expanded="false" hidden>Show all 12</button>
   </div>
 
   <div class="tabs-hint">Scroll right for more&hellip;</div>
@@ -3474,11 +3543,9 @@
       b.classList.add('active');
       document.querySelectorAll('.ss-view').forEach(v => v.classList.remove('active'));
       document.getElementById('ss-view-' + b.dataset.view).classList.add('active');
+      // "Show all 12" only means something on the standings list.
+      ssToggle.hidden = b.dataset.view !== 'standings';
 
-      if (b.dataset.view === 'power' && API_BASE !== null && !powerFetched) {
-        powerFetched = true;
-        loadPower();
-      }
       if (b.dataset.view === 'marc' && !marcLoaded) {
         marcLoaded = true;
         loadMarc();
@@ -3486,8 +3553,74 @@
     });
   });
 
-  // Live power rankings: the proxy pulls several public projection sources,
-  // averages each player's rank, and totals it per roster.
+  // ---- Playoff Picture ----
+  // The bracket lives in playoffs.csv in the repo (served by /playoffs). In
+  // preview, with no server, the snapshot below is shown instead.
+  const PLAYOFFS_SNAPSHOT = {
+    weeks: [
+      { week: '15', dates: 'Dec 15 - Dec 21', round: 'Quarterfinal', games: [
+        { round: 'Quarterfinal', name: 'Bye', bye: true, teams: [{ seed: '1', team: 'Step Burrows', owner: 'Garett' }] },
+        { round: 'Quarterfinal', name: 'The Army Crawl Cup', bye: false, teams: [
+          { seed: '4', team: 'Super Mega Infinity Ass Juice', owner: 'Rogan' },
+          { seed: '5', team: 'Habeas Scorepus', owner: 'Fito' }] },
+        { round: 'Quarterfinal', name: "Mr. Munson's Colorado Classic", bye: false, teams: [
+          { seed: '3', team: '\u201CCommissioner\u201D', owner: 'Gregg' },
+          { seed: '6', team: 'Dude Where\u2019s My Ja\u2019Marr', owner: 'Jared' }] },
+        { round: 'Quarterfinal', name: 'Bye', bye: true, teams: [{ seed: '2', team: 'Dogs Only', owner: 'Palumberi' }] }
+      ] },
+      { week: '16', dates: 'Dec 22 - Dec 28', round: 'Semifinal', games: [] },
+      { week: '17', dates: 'Dec 29 - Jan 4', round: 'Championship', games: [] }
+    ]
+  };
+
+  function renderPlayoffs(data) {
+    const root = document.getElementById('pf-bracket');
+    const tag = document.getElementById('ss-tag-playoffs');
+    const weeks = (data && data.weeks) || [];
+    if (!weeks.length) {
+      root.innerHTML = '<div class="pf-empty">No bracket yet.</div>';
+      return;
+    }
+    root.innerHTML = weeks.map(w => {
+      const games = (w.games || []).map(g => {
+        const rows = (g.teams || []).map(t =>
+          '<div class="pf-team">'
+          + '<span class="pf-seed">' + esc(t.seed || '') + '</span>'
+          + '<span class="pf-name">' + esc(t.team || '') + (t.owner ? '<small>' + esc(t.owner) + '</small>' : '') + '</span>'
+          + '</div>').join('');
+        return '<div class="pf-card' + (g.bye ? ' bye' : '') + '">'
+          + '<div class="pf-card-head">' + esc(g.round || w.round || '') + '</div>'
+          + (g.bye ? '' : '<div class="pf-game">' + esc(g.name || '') + '</div>')
+          + rows
+          + (g.bye ? '<div class="pf-bye">Bye</div>' : '')
+          + '</div>';
+      }).join('');
+      return '<div class="pf-col">'
+        + '<div class="pf-col-head"><b>Week ' + esc(w.week) + ':</b> ' + esc(w.dates || '') + '</div>'
+        + (games || '<div class="pf-tbd">' + esc(w.round || 'TBD') + '<small>to be decided</small></div>')
+        + '</div>';
+    }).join('');
+    if (tag) tag.textContent = 'the bracket \u00b7 ' + (data.source || 'snapshot');
+  }
+
+  async function loadPlayoffs() {
+    await serverReady;
+    if (API_BASE === null) { renderPlayoffs(PLAYOFFS_SNAPSHOT); return; }
+    try {
+      const res = await fetch(API_BASE.replace(/\/$/, '') + '/playoffs');
+      if (!res.ok) throw new Error('server returned ' + res.status);
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
+      renderPlayoffs(data);
+    } catch (e) {
+      renderPlayoffs(PLAYOFFS_SNAPSHOT);
+      const tag = document.getElementById('ss-tag-playoffs');
+      if (tag) tag.textContent = 'the bracket \u00b7 snapshot (live copy unavailable: ' + (e.message || 'error') + ')';
+    }
+  }
+  renderPlayoffs(PLAYOFFS_SNAPSHOT);
+
+  // Live power rankings (no longer shown on the strip; kept for /power callers).
   async function loadPower() {
     await serverReady;
     const list = document.getElementById('ss-list-power');
@@ -4657,6 +4790,7 @@
   (async () => {
     await serverReady;
     loadLeagueData();
+    loadPlayoffs();
     loadAnnouncement();
     loadVotes().then(() => { vtLoaded = true; });
   })();

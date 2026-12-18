@@ -737,3 +737,19 @@ refresh hard: **Ctrl+Shift+R**, or **Cmd+Shift+R** on a Mac.
 
 Roughly **$70 a year**, or about $6/month all in. Split twelve ways that's under
 $6 per guy for the season.
+
+## Playoff Picture (added Dec 2026)
+
+The Summary page strip now shows **Playoff Picture | Standings | Marc's Rankings**.
+The bracket is read from `playoffs.csv` in the repo. One row per team slot:
+
+    Week,Dates,Round,Game,Seed,Team
+
+- Rows with the same Week and Game are one matchup. `Game` is the matchup name
+  (e.g. "The Army Crawl Cup"). Put `Bye` in Game for a bye.
+- A row with only Week, Dates and Round (nothing else) draws an empty "to be
+  decided" column for a round that hasn't been played yet.
+- Team is the Yahoo team name exactly as Yahoo shows it; the owner's name is
+  looked up from `team-key.csv`.
+
+To advance the bracket: add rows for week 16 (and later 17), push.
